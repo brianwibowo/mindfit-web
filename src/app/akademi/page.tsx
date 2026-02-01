@@ -3,12 +3,32 @@ import Link from 'next/link';
 import { Trophy, Activity, Users, ClipboardCheck, Dumbbell, Stethoscope, ChevronRight, Zap } from 'lucide-react';
 import CTASection from '@/components/common/CTASection';
 import PageTransition from '@/components/common/PageTransition';
+import FAQSection from '@/components/home/FAQSection';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
     title: 'MindFit Academy | High Performance Training',
     description: 'Program pelatihan fisik dan nutrisi tingkat lanjut untuk atlet, tim olahraga, dan institusi.',
 };
+
+const academyFAQs = [
+    {
+        question: "Apakah program ini hanya untuk atlet profesional?",
+        answer: "Tidak. Meski metodologi kami berbasis High Performance, kami juga menangani tim amatir, sekolah (student athlete), dan komunitas yang ingin meningkatkan prestasi secara serius."
+    },
+    {
+        question: "Apakah pelatih klub kami akan diganti?",
+        answer: "Tidak. Kami datang sebagai 'Partner', bukan pengganti. Kami bekerja sama dengan pelatih teknik/taktik klub Anda untuk menyuplai data fisik dan nutrisi agar strategi pelatih berjalan lebih efektif."
+    },
+    {
+        question: "Apakah bisa kontrak jangka pendek (per event)?",
+        answer: "Bisa, namun untuk hasil adaptasi fisik yang nyata, kami menyarankan minimal durasi program 3-6 bulan (1 siklus makro). Program jangka pendek biasanya hanya bersifat 'tapering' atau maintenance."
+    },
+    {
+        question: "Bagaimana jika lokasi latihan kami jauh?",
+        answer: "Kami melayani area Jabodetabek untuk kunjungan fisik. Untuk luar kota, kami menyediakan layanan Hybrid (Kunjungan berkala + Remote Monitoring)."
+    }
+];
 
 export default function AcademyPage() {
     return (
@@ -236,6 +256,8 @@ export default function AcademyPage() {
                     </div>
                 </div>
             </section>
+
+            <FAQSection items={academyFAQs} title="Academy FAQs" subtitle="Pertanyaan seputar kerjasama tim dan performa." className="bg-gray-50" />
 
             <CTASection />
         </PageTransition>

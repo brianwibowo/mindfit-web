@@ -3,12 +3,32 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Leaf, Brain, Activity, Utensils } from 'lucide-react';
 import CTASection from '@/components/common/CTASection';
 import PageTransition from '@/components/common/PageTransition';
+import FAQSection from '@/components/home/FAQSection';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
     title: 'Nutritionist Program | MindFit',
     description: 'Program nutrisi berbasis sains untuk fat loss, performa, dan kesehatan jangka panjang.',
 };
+
+const nutritionFAQs = [
+    {
+        question: "Apakah meal plan ini menyiksa dan hambar?",
+        answer: "Sama sekali tidak. Kami percaya diet terbaik adalah yang bisa Anda nikmati. Menu disesuaikan dengan preferensi rasa Anda (padang, western, home cooking) namun dengan takaran makro yang terkontrol."
+    },
+    {
+        question: "Apakah saya harus masak sendiri?",
+        answer: "Tidak wajib. Kami memberikan opsi panduan makan di luar (eating out guide) jika Anda sibuk, atau rekomendasi catering partner yang sudah kami kurasi."
+    },
+    {
+        question: "Berapa cepat saya bisa turun berat badan?",
+        answer: "Kami menargetkan penurunan yang sehat yaitu 0.5kg - 1kg per minggu untuk menjaga massa otot dan metabolisme tetap optimal. Cepat turun = cepat naik kembali (yoyo effect)."
+    },
+    {
+        question: "Apakah suplemen wajib?",
+        answer: "Suplemen hanya 'pelengkap'. Kami akan memaksimalkan nutrisi dari real food terlebih dahulu. Suplemen hanya direkomendasikan jika memang ada defisiensi atau kebutuhan performa khusus."
+    }
+];
 
 export default function NutritionistPage() {
     return (
@@ -139,6 +159,9 @@ export default function NutritionistPage() {
                     </div>
                 </div>
             </section>
+
+            {/* FAQ Section */}
+            <FAQSection items={nutritionFAQs} title="Tanya Jawab Nutrisi" subtitle="Pahami cara kerja metabolisme Anda sebelum memulai." />
 
             {/* CTA Section */}
             <CTASection />

@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Menu, X, ArrowRight, Activity } from 'lucide-react';
+import Image from 'next/image';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import clsx from 'clsx';
 
@@ -25,11 +26,15 @@ export default function Header() {
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-mindfit-primary/10 text-mindfit-primary">
-              <Activity className="h-6 w-6" />
-            </div>
-            <span className="text-xl font-bold tracking-tight text-mindfit-dark">
-              MindFit
+            <Image
+              src="/favicon.ico"
+              alt="MindFit Logo"
+              width={32}
+              height={32}
+              className="w-8 h-8 rounded-lg"
+            />
+            <span className="text-2xl font-black tracking-tight text-mindfit-dark">
+              MindFit<span className="text-mindfit-primary">.id</span>
             </span>
           </Link>
 
@@ -87,11 +92,15 @@ export default function Header() {
       >
         <div className="flex items-center justify-between mb-8">
           <Link href="/" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-mindfit-primary/10 text-mindfit-primary">
-              <Activity className="h-6 w-6" />
-            </div>
-            <span className="text-xl font-bold tracking-tight text-mindfit-dark">
-              MindFit
+            <Image
+              src="/favicon.ico"
+              alt="MindFit Logo"
+              width={32}
+              height={32}
+              className="w-8 h-8 rounded-lg"
+            />
+            <span className="text-xl font-black tracking-tight text-mindfit-dark">
+              MindFit<span className="text-mindfit-primary">.id</span>
             </span>
           </Link>
           <button

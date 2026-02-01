@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Activity, Instagram, Facebook, Twitter, Mail, MapPin, Phone } from 'lucide-react';
+import Image from 'next/image';
+import { Instagram, Facebook, Twitter, Mail, MapPin, Phone } from 'lucide-react';
 
 export default function Footer() {
     return (
@@ -9,14 +10,14 @@ export default function Footer() {
                     {/* Brand Column */}
                     <div className="space-y-4">
                         <div className="flex items-center gap-2">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-mindfit-primary text-white">
-                                <Activity className="h-6 w-6" />
-                            </div>
-                            <span className="text-xl font-bold tracking-tight">MindFit</span>
+                            <Image src="/favicon.ico" alt="MindFit Logo" width={40} height={40} className="rounded-xl" />
+                            <span className="text-2xl font-black tracking-tight text-white">MindFit.id</span>
                         </div>
                         <p className="text-gray-400 text-sm leading-relaxed">
-                            Your Life Performance Partner based on sports science.
-                            Membangun pola hidup sehat yang terstruktur dan berkelanjutan untuk para profesional.
+                            Platform personal health & fitness coaching yang menggabungkan latihan fisik, pengaturan nutrisi, dan edukasi kebugaran berbasis sports science.
+                        </p>
+                        <p className="text-mindfit-primary text-sm font-bold italic">
+                            Train smart. Live balanced.
                         </p>
                         <div className="flex gap-4 pt-2">
                             <Link href="#" className="p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
@@ -31,14 +32,14 @@ export default function Footer() {
                         </div>
                     </div>
 
-                    {/* Quick Links */}
+                    {/* Layanan */}
                     <div>
-                        <h3 className="text-lg font-semibold mb-6">Program</h3>
+                        <h3 className="text-lg font-semibold mb-6">Layanan</h3>
                         <ul className="space-y-3 text-gray-400">
-                            <li><Link href="#" className="hover:text-mindfit-primary transition-colors">Personal Training</Link></li>
-                            <li><Link href="#" className="hover:text-mindfit-primary transition-colors">Group Training</Link></li>
-                            <li><Link href="#" className="hover:text-mindfit-primary transition-colors">Nutrition Plan</Link></li>
-                            <li><Link href="#" className="hover:text-mindfit-primary transition-colors">Online Coaching</Link></li>
+                            <li><Link href="/trainers" className="hover:text-mindfit-primary transition-colors">Personal Training</Link></li>
+                            <li><Link href="#" className="hover:text-mindfit-primary transition-colors">Fitness Cloud</Link></li>
+                            <li><Link href="/nutritionist" className="hover:text-mindfit-primary transition-colors">Nutrition Plan</Link></li>
+                            <li><Link href="/akademi" className="hover:text-mindfit-primary transition-colors">MindFit Academy</Link></li>
                         </ul>
                     </div>
 
@@ -75,7 +76,7 @@ export default function Footer() {
 
                 <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
                     <p className="text-gray-500 text-sm">
-                        © {new Date().getFullYear()} MindFit. All rights reserved.
+                        © {new Date().getFullYear()} MindFit.id. All rights reserved.
                     </p>
                     <div className="flex gap-6 text-sm text-gray-500">
                         <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
